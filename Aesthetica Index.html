@@ -1,0 +1,480 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en" class="scroll-smooth"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Aisthetica | The Wardrobe OS&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tailwind.config = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>theme: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>extend: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>fontFamily: {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>sans: ['Plus Jakarta Sans', 'sans-serif'],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>colors: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ios: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>bg: '#F2F4F6',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>card: '#FFFFFF',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>blue: '#007AFF',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>text: '#111827',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>gray: '#6B7280',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>boxShadow: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'soft': '0 4px 20px rgba(0, 0, 0, 0.03)',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'glow': '0 0 30px rgba(0, 122, 255, 0.08)',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'card-hover': '0 10px 25px rgba(0, 0, 0, 0.06)',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>animation: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'float': 'float 8s ease-in-out infinite',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'float-delayed': 'float 9s ease-in-out 2s infinite',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'float-slow': 'float 12s ease-in-out 1s infinite',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'float-reverse': 'floatReverse 10s ease-in-out infinite',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'scan': 'scan 3s ease-in-out infinite',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'fade-up': 'fadeUp 0.8s ease-out forwards',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>keyframes: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>fadeUp: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>'0%': { opacity: '0', transform: 'translateY(15px)' },</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>'100%': { opacity: '1', transform: 'translateY(0)' },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>float: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>'0%, 100%': { transform: 'translateY(0)' },</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>'50%': { transform: 'translateY(-15px)' },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>floatReverse: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>'0%, 100%': { transform: 'translateY(0)' },</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>'50%': { transform: 'translateY(15px)' },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>scan: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>'0%, 100%': { transform: 'translateY(0%)' },</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>'50%': { transform: 'translateY(100%)' },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { background-color: #F2F4F6; color: #111827; overflow-x: hidden; font-size: 15px; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.glass {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 255, 255, 0.8);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(12px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-backdrop-filter: blur(12px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255, 255, 255, 0.6);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.scan-line {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(90deg, transparent, #007AFF, transparent);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 0 10px #007AFF;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Blueprint Grid Background */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.bg-grid {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-size: 20px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),</p>
+<p class="p1"><span class="Apple-converted-space">                              </span>linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- FLOATING EMOJI BACKGROUND --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="fixed inset-0 pointer-events-none select-none overflow-hidden z-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute top-[8%] left-[2%] text-6xl opacity-[0.12] animate-float blur-[0.5px]"&gt;🧥&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute top-[28%] left-[12%] text-5xl opacity-[0.15] animate-float-delayed"&gt;👜&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute top-[48%] left-[5%] text-6xl opacity-[0.12] animate-float-slow"&gt;🧣&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute top-[70%] left-[15%] text-5xl opacity-[0.14] animate-float-reverse"&gt;👢&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute top-[15%] left-[25%] text-4xl opacity-[0.12] animate-float"&gt;🕶️&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute top-[10%] right-[5%] text-7xl opacity-[0.12] animate-float-delayed"&gt;👗&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute top-[32%] right-[15%] text-6xl opacity-[0.15] animate-float"&gt;👠&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute top-[58%] right-[5%] text-5xl opacity-[0.12] animate-float-slow"&gt;👖&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute top-[78%] right-[18%] text-6xl opacity-[0.14] animate-float-reverse"&gt;👚&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute top-[18%] right-[28%] text-4xl opacity-[0.12] animate-float-delayed"&gt;🧢&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute bottom-[5%] left-[45%] text-4xl opacity-[0.12] animate-float-slow"&gt;🧵&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute top-[5%] left-[50%] text-3xl opacity-[0.15] animate-float"&gt;✨&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute bottom-[20%] right-[35%] text-5xl opacity-[0.12] animate-float"&gt;💄&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Nav --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav class="fixed top-0 w-full z-50 px-4 py-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glass max-w-4xl mx-auto rounded-full px-5 py-3 flex justify-between items-center shadow-soft"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#" class="font-bold tracking-tight text-lg text-gray-900 hover:opacity-80"&gt;Aisthetica.&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="hidden md:flex gap-6 text-xs font-semibold text-gray-500 uppercase tracking-wide"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#how-it-works" class="hover:text-ios-blue transition-colors"&gt;How it Works&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#core" class="hover:text-ios-blue transition-colors"&gt;Technology&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#planner" class="hover:text-ios-blue transition-colors"&gt;Planner&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#waitlist" class="bg-gray-900 text-white px-5 py-2 rounded-full text-[11px] font-bold hover:bg-gray-800 transition-all hover:scale-105 shadow-md"&gt;Join Beta&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- HERO SECTION --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header class="min-h-[80vh] flex flex-col items-center justify-center text-center px-4 relative pt-20 pb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-3xl mx-auto space-y-6 animate-fade-up z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/70 border border-white/50 backdrop-blur shadow-sm mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-[10px] font-bold text-gray-600 uppercase tracking-wide"&gt;Waitlist Open for iOS&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.05] text-gray-900 drop-shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Your Wardrobe.&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-gray-400 font-normal italic"&gt;Reinvented.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/h1&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-base md:text-lg text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>The first operating system for your closet. &lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Powered by &lt;span class="text-gray-900 font-semibold"&gt;Vision AI&lt;/span&gt; and &lt;span class="text-gray-900 font-semibold"&gt;Aesthetic Intelligence&lt;/span&gt;.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="pt-4 flex flex-col sm:flex-row gap-3 justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#waitlist" class="bg-ios-blue text-white px-8 py-3 rounded-full font-bold text-sm hover:bg-blue-600 shadow-lg shadow-blue-500/30 transition-all hover:-translate-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Get Early Access</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#intro" class="bg-white text-gray-900 border border-gray-200 px-8 py-3 rounded-full font-bold text-sm hover:bg-gray-50 shadow-sm transition-all hover:-translate-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Read More</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- INTRODUCTION / PROBLEM STATEMENT --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="intro" class="px-4 max-w-3xl mx-auto relative z-10 -mt-10 mb-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glass rounded-[32px] p-8 md:p-10 shadow-soft border border-white/50 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>You Have a Closet Full of Clothes.&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-gray-400"&gt;But Somehow, Nothing to Wear.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-sm text-gray-600 mb-8 max-w-xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Aisthetica is your personal AI stylist — helping you understand what looks good on you, why it works, and how to dress confidently every day.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white/50 p-4 rounded-xl border border-gray-100 flex gap-3 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-red-400 mt-0.5 text-xs"&gt;✕&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-gray-600 text-xs font-medium"&gt;Buying cute pieces that don’t match anything.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white/50 p-4 rounded-xl border border-gray-100 flex gap-3 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-red-400 mt-0.5 text-xs"&gt;✕&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-gray-600 text-xs font-medium"&gt;Loving a color… until it washes you out.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white/50 p-4 rounded-xl border border-gray-100 flex gap-3 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-red-400 mt-0.5 text-xs"&gt;✕&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-gray-600 text-xs font-medium"&gt;Wasting money on trends that don’t flatter your shape.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white/50 p-4 rounded-xl border border-gray-100 flex gap-3 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-red-400 mt-0.5 text-xs"&gt;✕&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-gray-600 text-xs font-medium"&gt;Standing in front of the closet feeling “meh”.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-8 pt-6 border-t border-gray-200/60"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-gray-900 font-semibold italic text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>"Dressing well shouldn’t be stressful. It should make you feel good."</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- SECTION: HOW IT WORKS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="how-it-works" class="py-16 px-4 max-w-6xl mx-auto relative z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-1 md:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Step 1 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-white p-8 rounded-[32px] text-center shadow-soft hover:shadow-card-hover transition-all duration-300 border border-gray-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-[18px] flex items-center justify-center mx-auto mb-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;circle cx="12" cy="13" r="4"&gt;&lt;/circle&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-lg font-bold mb-2"&gt;1. Digitize&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-gray-500 text-sm leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Snap a photo. Vision AI removes the background and tags the item instantly.</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Step 2 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-white p-8 rounded-[32px] text-center shadow-soft hover:shadow-card-hover transition-all duration-300 border border-gray-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-[18px] flex items-center justify-center mx-auto mb-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;path d="M2 12h4M18 12h4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M12 2v4M12 18v4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-lg font-bold mb-2"&gt;2. Analyze&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-gray-500 text-sm leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>We scan your features to determine your exact Color Season and Body Shape.</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Step 3 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-white p-8 rounded-[32px] text-center shadow-soft hover:shadow-card-hover transition-all duration-300 border border-gray-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="w-14 h-14 bg-green-50 text-green-600 rounded-[18px] flex items-center justify-center mx-auto mb-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;rect x="3" y="4" width="18" height="18" rx="2" ry="2"&gt;&lt;/rect&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;line x1="16" y1="2" x2="16" y2="6"&gt;&lt;/line&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;line x1="8" y1="2" x2="8" y2="6"&gt;&lt;/line&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-lg font-bold mb-2"&gt;3. Automate&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-gray-500 text-sm leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Wake up to outfits planned for weather and schedule. No decision fatigue.</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CORE INTELLIGENCE DASHBOARD (IMPROVED) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="core" class="py-12 px-4 max-w-6xl mx-auto relative z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mb-6 text-center md:text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-2xl font-bold text-gray-900"&gt;Your Style Identity.&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-sm text-gray-500 mt-1"&gt;Decoded by AI.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white rounded-[32px] shadow-glow border border-white/40 overflow-hidden relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 md:grid-cols-2"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Left: Body Shape Scanning (Blue Theme) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="p-8 border-b md:border-b-0 md:border-r border-gray-100 relative bg-blue-50/30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex justify-between items-start mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-[10px] font-bold uppercase tracking-wider text-gray-400"&gt;Body Scan v2.0&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="bg-white px-2 py-1 rounded text-[10px] font-semibold text-blue-600 border border-blue-100 shadow-sm"&gt;Analysis Complete&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-start gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Blueprint Visual --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="relative w-24 h-48 border border-blue-200/60 rounded-xl p-1 bg-white shadow-inner bg-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-full h-full rounded-lg relative overflow-hidden flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;svg width="36" height="120" viewBox="0 0 60 160" class="text-gray-300 fill-current"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;path d="M30 10 C 45 10, 45 40, 30 50 C 15 60, 15 90, 30 90 C 45 90, 45 120, 30 150 C 15 120, 15 90, 30 90 C 45 90, 45 60, 30 50 C 15 40, 15 10, 30 10" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;!-- Dimension Lines --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="absolute top-[30%] w-full border-t border-dashed border-blue-300"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="absolute top-[56%] w-full border-t border-dashed border-blue-300"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="scan-line animate-scan opacity-50"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Data Points --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="space-y-4 flex-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-[10px] text-gray-400 font-bold uppercase mb-0.5"&gt;Detected Shape&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-2xl font-extrabold text-gray-900 tracking-tight"&gt;Hourglass&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex justify-between text-xs border-b border-gray-200 pb-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-gray-500"&gt;Shoulders&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="font-mono font-medium"&gt;38 cm&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex justify-between text-xs border-b border-gray-200 pb-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-gray-500"&gt;Waist&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="font-mono font-medium text-blue-600"&gt;68 cm&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex justify-between text-xs border-b border-gray-200 pb-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-gray-500"&gt;Hips&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="font-mono font-medium"&gt;94 cm&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Right: Color DNA (Orange Theme) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="p-8 relative bg-orange-50/30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="flex items-center gap-2 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-[10px] font-bold uppercase tracking-wider text-gray-400"&gt;Color DNA&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-[10px] text-gray-400 font-bold uppercase mb-0.5"&gt;Season Profile&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-700 to-yellow-600"&gt;Warm Autumn&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Temperature Slider --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-white p-3 rounded-xl border border-gray-100 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between text-[10px] font-bold text-gray-400 mb-2 uppercase"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span&gt;Cool&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span&gt;Neutral&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-orange-600"&gt;Warm&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="h-2 bg-gray-100 rounded-full relative overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="absolute left-0 top-0 h-full w-full bg-gradient-to-r from-blue-200 via-gray-200 to-orange-300"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="absolute right-[10%] top-0 h-full w-1 bg-black rounded-full shadow-lg"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Swatches --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-[10px] text-gray-400 font-bold uppercase mb-2"&gt;Power Palette&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex gap-[-8px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="h-10 w-10 rounded-full bg-[#9B3322] shadow-sm ring-2 ring-white z-10"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="h-10 w-10 rounded-full bg-[#D69641] shadow-sm ring-2 ring-white -ml-3 z-20"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="h-10 w-10 rounded-full bg-[#6B7132] shadow-sm ring-2 ring-white -ml-3 z-30"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="h-10 w-10 rounded-full bg-[#5C4033] shadow-sm ring-2 ring-white -ml-3 z-40"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="h-10 w-10 rounded-full bg-white flex items-center justify-center text-[10px] font-bold text-gray-400 shadow-sm ring-2 ring-white -ml-3 z-50"&gt;+12&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- SECTION: WEEKLY PLANNER (TEXT ONLY) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="planner" class="py-12 px-4 max-w-6xl mx-auto relative z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white rounded-[32px] p-8 md:p-10 shadow-soft border border-gray-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mb-10 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-2xl md:text-3xl font-bold mb-2"&gt;The Weekly Smart Plan.&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-sm text-gray-500 max-w-lg mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Stop stressing about what to wear. Aisthetica creates a personalized lineup for your week based on two key factors:</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 md:grid-cols-3 gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Feature 1 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-col items-center text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"&gt;&lt;/path&gt;&lt;circle cx="12" cy="10" r="3"&gt;&lt;/circle&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="font-bold text-gray-900 mb-1"&gt;Context Aware&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-xs text-gray-500 leading-relaxed max-w-[200px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>It checks the weather (Rain? No suede.) and your calendar (Meeting? Blazer.) to ensure you're practical and polished.</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Feature 2 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-col items-center text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-10 h-10 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"&gt;&lt;/path&gt;&lt;polyline points="14 2 14 8 20 8"&gt;&lt;/polyline&gt;&lt;line x1="16" y1="13" x2="8" y2="13"&gt;&lt;/line&gt;&lt;line x1="16" y1="17" x2="8" y2="17"&gt;&lt;/line&gt;&lt;polyline points="10 9 9 9 8 9"&gt;&lt;/polyline&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="h-px w-8 bg-gray-200 rotate-90 md:rotate-0 my-2 md:hidden"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="font-bold text-gray-900 mb-1"&gt;Automated Styling&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-xs text-gray-500 leading-relaxed max-w-[200px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Every Sunday, get a notification with 7 ready-to-wear outfits drawn directly from your digital closet.</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Feature 3 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-col items-center text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-10 h-10 bg-green-50 text-green-600 rounded-full flex items-center justify-center mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;circle cx="12" cy="12" r="10"&gt;&lt;/circle&gt;&lt;polyline points="12 6 12 12 16 14"&gt;&lt;/polyline&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="font-bold text-gray-900 mb-1"&gt;Morning Menu&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-xs text-gray-500 leading-relaxed max-w-[200px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Don't like the suggestion? Swipe left. We offer 3 alternatives instantly. Get dressed in seconds, not minutes.</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-8 pt-6 border-t border-gray-100 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-xs font-bold text-gray-400 uppercase tracking-widest"&gt;Works with&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-center gap-4 mt-3 text-sm font-semibold text-gray-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;Google Calendar&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-gray-300"&gt;•&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;Apple Weather&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-gray-300"&gt;•&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;Outlook&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- WAITLIST --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="waitlist" class="py-20 px-4 relative overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-xl mx-auto text-center relative z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-3xl md:text-4xl font-extrabold mb-4 tracking-tighter text-gray-900 bg-white/50 backdrop-blur-sm rounded-xl p-3 inline-block"&gt;Ready to wear?&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-gray-500 mb-8 text-sm font-medium"&gt;Join the waitlist for the iOS Beta. Spots are limited.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;form action="https://formspree.io/f/xqardpyj" method="POST" class="flex flex-col sm:flex-row gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="email" name="email" placeholder="email@address.com" required<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                       </span>class="flex-1 bg-white border border-gray-300 rounded-full px-5 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm font-medium text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button type="submit" class="bg-gray-900 text-white px-8 py-3 rounded-full font-bold text-sm hover:bg-black transition-all shadow-lg hover:shadow-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Join Waitlist</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-[10px] text-gray-400 mt-4 font-semibold uppercase tracking-wide"&gt;No spam. Just style.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- FOOTER --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer class="py-10 px-6 bg-white border-t border-gray-200 relative z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-xl font-bold tracking-tight text-gray-900"&gt;Aisthetica.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-gray-500 text-xs mt-2 max-w-xs font-medium"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>The intersection of Artificial Intelligence and Aesthetic Intelligence.</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2"&gt;Founder Contact&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-sm text-gray-900 font-bold"&gt;Sanjana Ravikumar&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="mailto:hrsanjana26@gmail.com" class="block text-gray-500 hover:text-blue-600 transition-colors text-xs font-medium"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>hrsanjana26@gmail.com</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="tel:+14809139983" class="block text-gray-500 hover:text-blue-600 transition-colors text-xs font-medium"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>(480) 913-9983</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-gray-100 flex justify-between text-[10px] text-gray-400 font-medium"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;&amp;copy; 2025 Aisthetica. All rights reserved.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#" class="hover:text-gray-900"&gt;Privacy&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#" class="hover:text-gray-900"&gt;Terms&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const observer = new IntersectionObserver((entries) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>entries.forEach(entry =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (entry.isIntersecting) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>entry.target.classList.add('animate-fade-up');</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>entry.target.style.opacity = '1';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, { threshold: 0.1 });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('section, header').forEach(section =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>section.style.opacity = '0';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>observer.observe(section);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
